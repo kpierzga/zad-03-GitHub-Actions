@@ -1,4 +1,4 @@
-## Continuous Integration
+## Zadanie
 
 - **Projekt:** `MyApp` (`MyApp/MyApp.csproj`) oraz projekt testowy `MyApp.Tests` (`tests/MyApp.Tests/MyApp.Tests.csproj`)
 - **Wersja .NET:** `9.0.x`
