@@ -1,0 +1,82 @@
+name: work
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore
+        run: |
+          dotnet restore MyApp/MyApp.csproj
+          dotnet restore tests/MyApp.Tests/MyApp.Tests.csproj
+
+      - name: Check formatting
+        run: |
+          dotnet format MyApp/MyApp.csproj --verify-no-changes --no-restore
+          dotnet format tests/MyApp.Tests/MyApp.Tests.csproj --verify-no-changes --no-restore
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore
+        run: dotnet restore MyApp/MyApp.csproj
+
+      - name: Build
+        run: dotnet build MyApp/MyApp.csproj --no-restore --configuration Release
+
+      - name: Run
+        run: dotnet run --project MyApp/MyApp.csproj --no-build --configuration Release
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore
+        run: dotnet restore tests/MyApp.Tests/MyApp.Tests.csproj
+
+      - name: Test
+        run: >
+          dotnet test tests/MyApp.Tests/MyApp.Tests.csproj
+          --no-restore
+          --configuration Release
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: ./TestResults
+          retention-days: 7
