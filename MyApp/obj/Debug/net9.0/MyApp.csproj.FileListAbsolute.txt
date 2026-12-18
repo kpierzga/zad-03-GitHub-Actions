@@ -1,0 +1,14 @@
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\bin\Debug\net9.0\MyApp.exe
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\bin\Debug\net9.0\MyApp.deps.json
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\bin\Debug\net9.0\MyApp.runtimeconfig.json
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\bin\Debug\net9.0\MyApp.dll
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\bin\Debug\net9.0\MyApp.pdb
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\MyApp.GeneratedMSBuildEditorConfig.editorconfig
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\MyApp.AssemblyInfoInputs.cache
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\MyApp.AssemblyInfo.cs
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\MyApp.csproj.CoreCompileInputs.cache
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\MyApp.dll
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\refint\MyApp.dll
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\MyApp.pdb
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\MyApp.genruntimeconfig.cache
+e:\Documents\Szkola\zad-03-GitHub-Actions\MyApp\obj\Debug\net9.0\ref\MyApp.dll
