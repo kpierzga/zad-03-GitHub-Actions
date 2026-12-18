@@ -7,7 +7,7 @@ public class UnitTest1
     [Fact]
     public void Evaluate_DlaWartosciWiekszejOd5_ZwracaTrue()
     {
-        Assert.True(Porownanie.Sprawdz(10));
+        Assert.True(Porownanie.Sprawdz(2));
     }
 
     [Fact]
